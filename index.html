@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Niels Fraune</title>
+  <meta name="description" content="Niels Fraune – Industriemechaniker und Student des Wirtschaftsingenieurwesens aus Lippstadt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    :root {
+      --blue: #1D5D9B;
+      --text: #444444;
+      --name: #777777;
+      --heading: #333333;
+      --label-width: 200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--text);
+      font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    /* Logo */
+    .logo {
+      display: block;
+      text-align: center;
+      margin: 0 0 4.5rem;
+      color: var(--blue);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      padding-left: 0.5em; /* gleicht den Abstand nach dem letzten Buchstaben aus */
+    }
+
+    /* Kopfbereich */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 3rem;
+      align-items: start;
+      margin-bottom: 5rem;
+    }
+
+    .intro h1 {
+      margin: 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--blue);
+      color: var(--name);
+      font-size: clamp(2.5rem, 7vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin-top: 1.5rem;
+      font-size: 1.1875rem;
+    }
+
+    /* Porträt im Format 35 × 45 */
+    .intro figure { margin: 0; }
+
+    .portrait {
+      display: block;
+      width: 154px;
+      aspect-ratio: 35 / 45;
+      object-fit: cover;
+      background: #f2f2f2;
+    }
+
+    .portrait-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999999;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      text-align: center;
+    }
+
+    /* Abschnitte */
+    section { margin-bottom: 4.5rem; }
+
+    h2 {
+      margin: 0 0 1.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--blue);
+      color: var(--heading);
+      font-size: 1.875rem;
+      font-weight: 300;
+      line-height: 1.3;
+    }
+
+    /* Zwei-Spalten-Stil wie im Lebenslauf */
+    .rows {
+      display: grid;
+      grid-template-columns: var(--label-width) 1fr;
+      gap: 1.25rem 2rem;
+      margin: 0;
+    }
+
+    .rows dt {
+      color: var(--blue);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.8;
+    }
+
+    .rows dd { margin: 0; }
+
+    .rows .detail {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--name);
+      font-size: 0.9375rem;
+    }
+
+    /* Fußzeile */
+    footer {
+      padding-top: 1.5rem;
+      color: var(--name);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      text-align: center;
+    }
+
+    /* Handy */
+    @media (max-width: 640px) {
+      .page { padding-top: 2rem; }
+      .logo { margin-bottom: 3rem; }
+
+      .intro {
+        grid-template-columns: 1fr;
+        margin-bottom: 3.5rem;
+      }
+      .intro figure { margin-top: 2rem; }
+      .portrait { width: 140px; }
+
+      section { margin-bottom: 3.5rem; }
+      h2 { font-size: 1.625rem; }
+
+      .rows {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .rows dd { margin-bottom: 1.25rem; }
+      .rows dd:last-child { margin-bottom: 0; }
+    }
+
+    /* Sanftes Einblenden beim Scrollen */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <span class="logo" aria-label="NFB">NFB</span>
+
+      <div class="intro">
+        <div>
+          <h1>Niels Fraune</h1>
+          <p class="lead">Aufgewachsen auf dem Hof, ausgebildet in der Industrie, im Studium bei der Wirtschaft – das ist mein Weg bis heute.</p>
+        </div>
+        <figure>
+          <!-- Platzhalter: durch das eigene Foto ersetzen, z. B.
+               <img class="portrait" src="foto.jpg" alt="Porträt von Niels Fraune" width="154" height="198"> -->
+          <div class="portrait portrait-placeholder" role="img" aria-label="Platzhalter für Porträtfoto">Foto<br>35 × 45</div>
+        </figure>
+      </div>
+    </header>
+
+    <main>
+      <section class="reveal" aria-labelledby="ueber-mich">
+        <h2 id="ueber-mich">Über mich</h2>
+        <p>Ich bin am 7. August 2005 in Salzkotten geboren und wohne heute in Lippstadt in Nordrhein-Westfalen.</p>
+        <p>Groß geworden bin ich auf einem Milchvieh- und Ackerbaubetrieb. Dort habe ich früh mitgearbeitet. Landwirtschaft und Technik begleiten mich seit meiner Kindheit.</p>
+        <p>Nach dem Abitur habe ich bei der GEA in Oelde eine Ausbildung zum Industriemechaniker gemacht. Parallel dazu studiere ich Wirtschaftsingenieurwesen. So lerne ich beides: wie eine Maschine funktioniert und was sie für einen Betrieb wirtschaftlich bedeutet. Diese Verbindung aus Technik und betriebswirtschaftlichem Denken ist mir wichtig.</p>
+      </section>
+
+      <section class="reveal" aria-labelledby="mein-weg">
+        <h2 id="mein-weg">Mein Weg</h2>
+        <dl class="rows">
+          <dt>2005</dt>
+          <dd>Geboren am 7. August in Salzkotten</dd>
+
+          <dt>Kindheit und Jugend</dt>
+          <dd>Aufgewachsen auf einem Milchvieh- und Ackerbaubetrieb, Mitarbeit auf dem Hof</dd>
+
+          <dt>2015 – 2023</dt>
+          <dd>Gymnasium Marienschule Lippstadt<span class="detail">Abitur</span></dd>
+
+          <dt>2018</dt>
+          <dd>Schülerpraktika bei thyssenkrupp Rothe Erde, MK-Lasertechnik und Metallbau K. Krabel</dd>
+
+          <dt>08/2023 – 07/2026</dt>
+          <dd>Ausbildung zum Industriemechaniker bei der GEA Westfalia Separator Group in Oelde (abgeschlossen)<span class="detail">Montage und Instandhaltung, Pneumatik, Schweißen</span></dd>
+
+          <dt>seit WS 2023/24</dt>
+          <dd>Berufsbegleitendes Verbundstudium Wirtschaftsingenieurwesen an der Fachhochschule Südwestfalen in Soest<span class="detail">Derzeit im 7. von 9 Semestern, Bachelorarbeit voraussichtlich 2027</span></dd>
+        </dl>
+      </section>
+
+      <section class="reveal" aria-labelledby="was-mich-ausmacht">
+        <h2 id="was-mich-ausmacht">Was mich ausmacht</h2>
+        <dl class="rows">
+          <dt>Menschen</dt>
+          <dd>Ich bin sozial sehr aktiv und gehe offen auf Menschen zu. Ich liebe die Energie, die zwischen Menschen entstehen kann.</dd>
+
+          <dt>Sport</dt>
+          <dd>Kick-Boxen, Fußball und Tennis. Beim Sport habe ich gelernt, dranzubleiben und mir Ziele zu setzen.</dd>
+
+          <dt>Denkweise</dt>
+          <dd>Ich verbinde technisches Verständnis mit betriebswirtschaftlichem Denken.</dd>
+
+          <dt>Sprachen</dt>
+          <dd>Deutsch (Muttersprache), Englisch (verhandlungssicher)</dd>
+        </dl>
+      </section>
+
+      <section class="reveal" aria-labelledby="kontakt">
+        <h2 id="kontakt">Kontakt</h2>
+        <dl class="rows">
+          <dt>E-Mail</dt>
+          <dd><a href="mailto:fraune.n@gmail.com">fraune.n@gmail.com</a></dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer>© 2026 Niels Fraune</footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
