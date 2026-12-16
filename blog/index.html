@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog – Niels Fraune</title>
+  <meta name="description" content="Jeden Tag ein Prinzip – der Blog von Niels Fraune.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    :root {
+      --blue: #1D5D9B;
+      --text: #444444;
+      --name: #777777;
+      --heading: #333333;
+      --label-width: 200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--text);
+      font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    /* Logo */
+    .logo {
+      display: block;
+      text-align: center;
+      margin: 0 0 4.5rem;
+      color: var(--blue);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      padding-left: 0.5em; /* gleicht den Abstand nach dem letzten Buchstaben aus */
+    }
+
+    .logo:hover { text-decoration: none; }
+
+    /* Kopfbereich */
+    .intro {
+      margin-bottom: 5rem;
+    }
+
+    .intro h1 {
+      margin: 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--blue);
+      color: var(--name);
+      font-size: clamp(2.5rem, 7vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin-top: 1.5rem;
+      font-size: 1.1875rem;
+    }
+
+    /* Abschnitte */
+    section { margin-bottom: 4.5rem; }
+
+    h2 {
+      margin: 0 0 1.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--blue);
+      color: var(--heading);
+      font-size: 1.875rem;
+      font-weight: 300;
+      line-height: 1.3;
+    }
+
+    /* Zwei-Spalten-Stil wie im Lebenslauf */
+    .rows {
+      display: grid;
+      grid-template-columns: var(--label-width) 1fr;
+      gap: 1.25rem 2rem;
+      margin: 0;
+    }
+
+    .rows dt {
+      color: var(--blue);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.8;
+    }
+
+    .rows dd { margin: 0; }
+
+    .rows h3 {
+      margin: 0 0 0.25rem;
+      color: var(--heading);
+      font-size: 1.1875rem;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    /* Fußzeile */
+    footer {
+      padding-top: 1.5rem;
+      color: var(--name);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      text-align: center;
+    }
+
+    /* Handy */
+    @media (max-width: 640px) {
+      .page { padding-top: 2rem; }
+      .logo { margin-bottom: 3rem; }
+
+      .intro { margin-bottom: 3.5rem; }
+
+      section { margin-bottom: 3.5rem; }
+      h2 { font-size: 1.625rem; }
+
+      .rows {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .rows dd { margin-bottom: 1.25rem; }
+      .rows dd:last-child { margin-bottom: 0; }
+    }
+
+    /* Sanftes Einblenden beim Scrollen */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <a class="logo" href="/" aria-label="NFB – zur Startseite">NFB</a>
+
+      <div class="intro">
+        <h1>Blog</h1>
+        <p class="lead">Jeden Tag ein Prinzip.</p>
+      </div>
+    </header>
+
+    <!-- Die Einträge kommen aus Supabase (Ansicht "blog_prinzipien") -->
+    <main id="prinzipien">
+      <noscript><p>Zum Anzeigen der Prinzipien wird JavaScript benötigt.</p></noscript>
+    </main>
+
+    <footer>© 2026 Niels Fraune</footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Der Publishable Key darf öffentlich sein, er erlaubt nur das Lesen der Ansicht
+      var SUPABASE_URL = 'https://dmqytjcztdreoegcxihc.supabase.co';
+      var SUPABASE_KEY = 'sb_publishable_08p0nt27gIjv8k5WUZNEMg_vJUkcJLi';
+
+      var main = document.getElementById('prinzipien');
+
+      function add(parent, tag, text) {
+        var el = document.createElement(tag);
+        if (text) el.textContent = text;
+        parent.appendChild(el);
+        return el;
+      }
+
+      function format(date, options) {
+        options.timeZone = 'UTC';
+        return new Date(date + 'T00:00:00Z').toLocaleDateString('de-DE', options);
+      }
+
+      function render(entries) {
+        if (!entries.length) {
+          add(main, 'p', 'Das erste Prinzip folgt in Kürze.');
+          return;
+        }
+
+        var month, list;
+        entries.forEach(function (e) {
+          if (e.datum.slice(0, 7) !== month) {
+            month = e.datum.slice(0, 7);
+            var section = add(main, 'section');
+            section.className = 'reveal';
+            section.setAttribute('aria-labelledby', 'monat-' + month);
+            add(section, 'h2', format(e.datum, { month: 'long', year: 'numeric' })).id = 'monat-' + month;
+            list = add(section, 'dl');
+            list.className = 'rows';
+          }
+          add(add(list, 'dt'), 'time', format(e.datum, { day: 'numeric', month: 'long', year: 'numeric' })).dateTime = e.datum;
+          var dd = add(list, 'dd');
+          if (e.titel) add(dd, 'h3', e.titel);
+          (e.text || '').trim().split(/\s*\n\s*\n\s*/).forEach(function (paragraph) {
+            if (paragraph) add(dd, 'p', paragraph);
+          });
+        });
+      }
+
+      function reveal() {
+        var items = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(function (el) { el.classList.add('is-visible'); });
+          return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -40px 0px' });
+        items.forEach(function (el) { observer.observe(el); });
+      }
+
+      // Die Ansicht liefert nur Einträge bis einschließlich heute
+      fetch(SUPABASE_URL + '/rest/v1/blog_prinzipien?select=datum,titel,text&order=datum.desc', {
+        headers: { apikey: SUPABASE_KEY }
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (entries) {
+          render(entries);
+          reveal();
+        })
+        .catch(function (error) {
+          console.error(error);
+          main.textContent = 'Die Prinzipien konnten nicht geladen werden. Bitte später noch einmal versuchen.';
+        });
+    })();
+  </script>
+</body>
+</html>
